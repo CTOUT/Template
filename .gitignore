@@ -17,6 +17,7 @@ yarn-error.log*
 .vscode/*
 !.vscode/extensions.json
 .idea/
+Directory.Build.user.props
 *.user
 *.suo
 

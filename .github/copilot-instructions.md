@@ -3,7 +3,7 @@
 ## General Standards
 
 - **Language & Spelling**: Enforce UK English (`en-GB`) across all documentation and comments. Keep the `words` array in `cspell.json` sorted alphabetically (case-insensitive) and deduplicated.
-- **Security is Foundational (Rule 0)**: Enforce least privilege, secure defaults, and credential hygiene. All GitHub Actions workflows must explicitly declare minimal permissions (e.g. `permissions: contents: read`) to prevent default token privilege inheritance. Never hardcode secrets or absolute local paths.
+- **Security is Foundational (Rule 0)**: Enforce least privilege, secure defaults, and credential hygiene. All GitHub Actions workflows must explicitly declare minimal permissions (e.g. `permissions: contents: read`) to prevent default token privilege inheritance. Never hardcode secrets, local file URIs, personal user profile paths (`C:\Users\<user>`), or machine-specific drive paths (such as personal `Repos`, `Games`, or `Temp` directories) in repository files — use repo-relative POSIX paths for same-repo Markdown links, GitHub URLs for cross-repo links, and environment variables, Steam/tool auto-detection, or gitignored `Directory.Build.user.props` for local build/tool paths.
 - **PowerShell Resilience & Modernization**: Enforce PowerShell 7+ syntax and `$ErrorActionPreference = 'Stop'`. Scripts must be idempotent and resilient. When invoking tools across file collections, bind `FileInfo` objects via pipeline (`$files | Invoke-ScriptAnalyzer`) rather than passing arrays to string parameters.
 - **Mandatory Pre-Commit & Post-Push CI Gate**:
   - Follow `.editorconfig`, `.prettierrc`, and `.markdownlint.json` rules.

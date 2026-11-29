@@ -4,7 +4,7 @@
 .DESCRIPTION
     Audits and synchronizes repository documentation, linter configs, GitHub Actions workflows,
     discussion templates, copilot instructions, package.json CI script parity, and cspell settings
-    across active CTOUT repositories in d:\Repos\GitHub against the Template repository.
+    across active CTOUT repositories in the parent workspace directory against the Template repository.
 #>
 
 [CmdletBinding()]
