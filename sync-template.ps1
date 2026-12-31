@@ -328,10 +328,20 @@ foreach ($repoName in $TargetRepos) {
 "@
     }
 
-    $dockerDirs = Get-RelativeDependabotDirectory -RepoPath $repoPath -Patterns @('Dockerfile', 'docker-compose*.yml', 'docker-compose*.yaml')
+    $dockerDirs = Get-RelativeDependabotDirectory -RepoPath $repoPath -Patterns @('Dockerfile')
     foreach ($dir in $dockerDirs) {
         $blocks += @"
   - package-ecosystem: "docker"
+    directory: "$dir"
+    schedule:
+      interval: "weekly"
+"@
+    }
+
+    $composeDirs = Get-RelativeDependabotDirectory -RepoPath $repoPath -Patterns @('docker-compose*.yml', 'docker-compose*.yaml', 'compose*.yml', 'compose*.yaml')
+    foreach ($dir in $composeDirs) {
+        $blocks += @"
+  - package-ecosystem: "docker-compose"
     directory: "$dir"
     schedule:
       interval: "weekly"
