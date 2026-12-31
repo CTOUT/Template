@@ -73,7 +73,13 @@ function Get-RelativeDependabotDirectory {
 
 $templateDir = $PSScriptRoot
 $workspaceRoot = Split-Path -Parent $templateDir
-$archivedRepos = @('vscode-copilot-sync', 'agentsmith')
+$archivedRepos = @(
+    'vscode-copilot-sync',
+    'agentsmith',
+    'KeplerthMoonElfMod', # cspell:ignore Keplerth
+    'WT2DatabaseExporter',
+    'WT2Wiki'
+)
 
 if (-not $TargetRepos -or $TargetRepos.Count -eq 0) {
     $TargetRepos = Get-ChildItem -Path $workspaceRoot -Directory |
