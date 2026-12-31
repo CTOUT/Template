@@ -21,6 +21,7 @@ This repository establishes the standardized baseline for:
 ├── .prettierignore
 ├── .markdownlint.json
 ├── .markdownlintignore
+├── .yamllint.yml
 ├── .trunk/
 │   ├── .gitignore
 │   └── trunk.yaml

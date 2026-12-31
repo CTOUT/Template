@@ -104,6 +104,7 @@ $syncConfigs = @(
     ".prettierrc",
     ".markdownlint.json",
     ".markdownlintignore",
+    ".yamllint.yml",
     ".trunk/.gitignore"
 )
 
