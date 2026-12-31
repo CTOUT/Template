@@ -77,6 +77,7 @@ $archivedRepos = @(
     'vscode-copilot-sync',
     'agentsmith',
     'KeplerthMoonElfMod', # cspell:ignore Keplerth
+    'WT2CraftingHelper',
     'WT2DatabaseExporter',
     'WT2Wiki'
 )
