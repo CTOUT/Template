@@ -12,6 +12,11 @@ yarn-debug.log*
 yarn-error.log*
 *.log
 
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+
 # IDE and Editor artefacts
 .vs/
 .vscode/*
@@ -21,21 +26,27 @@ Directory.Build.user.props
 *.user
 *.suo
 
-# Environment and secrets
+# Environment, keys, and secrets
 .env
 .env.*
+*.env
 !.env.example
+!*.env.example
 *.local
+*.pem
+*.key
 
 # OS artefacts
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Temporary and scratch files
+# Temporary, transcript, and scratch files
 *.tmp
 *.bak
 *.swp
+*.pslog
+Transcript*
 scratch_*
 scratch/
 
@@ -54,4 +65,3 @@ scratch/
 .cursorrules
 .gemini/
 .handoff_pending
-

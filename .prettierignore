@@ -6,6 +6,7 @@ dist
 build
 output
 .terraform
+.trunk
 *.tf
 *.tfvars
 *.hcl
