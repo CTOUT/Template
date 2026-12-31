@@ -396,33 +396,37 @@ foreach ($repoName in $TargetRepos) {
         }
     }
 
-    # 7. CSpell Standardization (language en-GB and sorted words)
+    # 7. CSpell Standardization (language en-GB, .trunk ignore, baseline & sorted words)
     $cspellPath = Join-Path $repoPath "cspell.json"
+    $srcCspell = Join-Path $templateDir "cspell.json"
+    $templateCspellWords = @((Get-Content $srcCspell -Raw -Encoding UTF8 | ConvertFrom-Json).words)
     if (-not (Test-Path $cspellPath)) {
-        $srcCspell = Join-Path $templateDir "cspell.json"
         if (-not $DryRun) {
             Write-Utf8Lf -Path $cspellPath -Content ([System.IO.File]::ReadAllText($srcCspell))
         }
         Write-Host "  [CREATE] cspell.json" -ForegroundColor Cyan
     } else {
         try {
-            $jsonRaw = Get-Content $cspellPath -Raw
+            $jsonRaw = Get-Content $cspellPath -Raw -Encoding UTF8
             $cspellObj = $jsonRaw | ConvertFrom-Json
             $origLang = $cspellObj.language
+            $origIgnore = if ($cspellObj.ignorePaths) { @($cspellObj.ignorePaths) } else { @() }
+            $needsTrunkIgnore = ($origIgnore.Count -gt 0) -and ('.trunk' -notin $origIgnore)
             $origWords = if ($cspellObj.words) { @($cspellObj.words) } else { @() }
-            $sortedWords = @($origWords | Sort-Object -Unique)
-            $needsCspellUpdate = ($origLang -cne "en-GB") -or (($origWords -join "`0") -cne ($sortedWords -join "`0"))
+            $mergedWords = @((@($origWords) + $templateCspellWords) | Sort-Object -Unique)
+            $needsCspellUpdate = ($origLang -cne "en-GB") -or $needsTrunkIgnore -or (($origWords -join "`0") -cne ($mergedWords -join "`0"))
             if ($needsCspellUpdate) {
                 $cspellObj.language = "en-GB"
-                if ($cspellObj.words) {
-                    $cspellObj.words = $sortedWords
+                if ($needsTrunkIgnore) {
+                    $cspellObj.ignorePaths = @($origIgnore + @('.trunk'))
                 }
+                $cspellObj.words = $mergedWords
                 if (-not $DryRun) {
                     $formattedJson = ($cspellObj | ConvertTo-Json -Depth 10).Replace("`r`n", "`n") + "`n"
                     Write-Utf8Lf -Path $cspellPath -Content $formattedJson
                     npx prettier --write "$cspellPath" 2>$null
                 }
-                Write-Host "  [SORT/STANDARDIZE] cspell.json (en-GB, sorted words)" -ForegroundColor Cyan
+                Write-Host "  [SORT/STANDARDIZE] cspell.json (en-GB, baseline & sorted words)" -ForegroundColor Cyan
             }
         } catch {
             Write-Warning "  Failed to format cspell.json for ${repoName}: $_"
